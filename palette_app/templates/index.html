@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f2eb">
+    <title>Palette Lab — подбор сочетаний цветов</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="Palette Lab — главная">
+        <span class="brand-mark" aria-hidden="true">◒</span>
+        <span>palette<span class="brand-light">lab</span></span>
+      </a>
+      <span class="top-note">COLOR PLAYGROUND · 01</span>
+    </header>
+
+    <main class="layout">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> НАЙДИ СВОЁ СОЧЕТАНИЕ</div>
+        <h1 id="page-title">Цвета, которые<br><span>говорят вместе.</span></h1>
+        <p class="intro">Создавай гармоничные палитры, закрепляй любимые оттенки и сохраняй находки.</p>
+
+        <div class="palette-heading">
+          <div>
+            <p class="section-label">ТВОЯ ПАЛИТРА</p>
+            <p class="hint">Нажми на замок, чтобы оставить цвет</p>
+          </div>
+          <span id="color-count" class="count-pill">5 ЦВЕТОВ</span>
+        </div>
+
+        <div id="swatches" class="swatches" aria-live="polite"></div>
+        <div class="actions">
+          <button id="randomize" class="button button-primary" type="button">
+            <span aria-hidden="true">⟳</span> Случайная палитра
+          </button>
+          <button id="save" class="button button-secondary" type="button">Сохранить</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+
+        <section class="save-panel" aria-label="Сохранение палитры">
+          <label for="palette-name">Название палитры</label>
+          <div class="save-input">
+            <input id="palette-name" maxlength="80" placeholder="Например, Тихое утро">
+            <span class="save-icon" aria-hidden="true">↗</span>
+          </div>
+        </section>
+      </section>
+
+      <aside class="library" aria-labelledby="library-title">
+        <div class="library-header">
+          <div>
+            <p class="section-label">ТВОЯ КОЛЛЕКЦИЯ</p>
+            <h2 id="library-title">Сохранённое</h2>
+          </div>
+          <span id="saved-count" class="saved-count">0</span>
+        </div>
+        <p class="library-hint">Палитры хранятся локально в базе SQLite.</p>
+        <div id="saved-palettes" class="saved-palettes"></div>
+        <div id="empty-state" class="empty-state">
+          <span class="empty-icon" aria-hidden="true">✳</span>
+          <p>Пока здесь пусто</p>
+          <span>Сохрани сочетание, чтобы вернуться к нему позже.</span>
+        </div>
+      </aside>
+    </main>
+
+    <footer>
+      <span>PALETTE LAB</span>
+      <span>СОЗДАНО ДЛЯ ЛЮБВИ К ЦВЕТУ</span>
+    </footer>
+  </body>
+</html>
